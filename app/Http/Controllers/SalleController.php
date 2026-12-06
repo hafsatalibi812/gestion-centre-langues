@@ -21,11 +21,10 @@ class SalleController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'nom' => 'required|string|max:255',
-            'capacite' => 'required|integer|min:1',
-            'type' => 'nullable|string|max:100',
-            'equipements' => 'nullable|string',
-            'statut' => 'sometimes|string|max:20',
+            'numero' => 'required|string|max:255|unique:salles,numero',
+            'capacite' => 'sometimes|required|integer|min:1',
+            'description' => 'sometimes|nullable|string|max:100',
+            'statut' => ['sometimes' , 'in:disponible,indisponible'],
         ]);
 
         $salle = Salle::create($validated);
@@ -47,11 +46,10 @@ class SalleController extends Controller
      public function update(Request $request, Salle $salle)
     {
         $validated = $request->validate([
-            'nom' => 'sometimes|required|string|max:255',
+            'numero' => 'sometimes|required|string|max:255|unique:salles,numero,' . $salle->id,
             'capacite' => 'sometimes|required|integer|min:1',
-            'type' => 'sometimes|nullable|string|max:100',
-            'equipements' => 'sometimes|nullable|string',
-            'statut' => 'sometimes|string|max:20',
+            'description' => 'sometimes|nullable|string|max:100',
+            'statut' => ['sometimes' , 'in:disponible,indisponible'],
         ]);
 
         $salle->update($validated);

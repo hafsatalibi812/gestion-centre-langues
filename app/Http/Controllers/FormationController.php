@@ -24,9 +24,8 @@ class FormationController extends Controller
             'nom' => 'required|string|max:255',
             'description' => 'nullable|string',
             'niveau' => 'nullable|string|max:100',
-            'duree' => 'nullable|integer|min:1',
             'prix' => 'required|numeric|min:0',
-            'statut' => 'sometimes|string|max:20',
+            'statut' => ['sometimes' , 'in:active,inactive'],
         ]);
 
         $formation = Formation::create($validated);
@@ -51,9 +50,8 @@ class FormationController extends Controller
             'nom' => 'sometimes|required|string|max:255',
             'description' => 'sometimes|nullable|string',
             'niveau' => 'sometimes|nullable|string|max:100',
-            'duree' => 'sometimes|nullable|integer|min:1',
             'prix' => 'sometimes|required|numeric|min:0',
-            'statut' => 'sometimes|string|max:20',
+            'statut' => ['sometimes' , 'in:active,inactive'],
         ]);
 
         $formation->update($validated);

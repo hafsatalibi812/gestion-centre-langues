@@ -23,7 +23,7 @@ class ProfesseurController extends Controller
         $validated = $request->validate([
             'nom_complet' => 'required|string|max:255',
             'telephone' => 'nullable|string|max:20',
-            'statut' => 'sometimes|string|max:20',
+            'status' => ['sometimes' , 'in:actif,inactif'],
         ]);
 
         $professeur = Professeur::create($validated);
@@ -47,7 +47,7 @@ class ProfesseurController extends Controller
         $validated = $request->validate([
             'nom_complet' => 'sometimes|required|string|max:255',
             'telephone' => 'sometimes|nullable|string|max:20',
-            'statut' => 'sometimes|string|max:20',
+            'status' => ['sometimes' , 'in:actif,inactif'],
         ]);
 
         $professeur->update($validated);

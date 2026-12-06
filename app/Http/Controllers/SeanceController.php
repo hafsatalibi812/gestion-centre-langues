@@ -30,7 +30,7 @@ class SeanceController extends Controller
             'heure_debut' => 'required|date_format:H:i',
             'heure_fin' => 'required|date_format:H:i|after:heure_debut',
             'description' => 'nullable|string',
-            'statut' => 'sometimes|string|max:20',
+            'statut' => ['sometimes' , 'in:prevue,effectuee,annulee'],
         ]);
         $seance = Seance::create($validated);
 
@@ -60,7 +60,7 @@ class SeanceController extends Controller
             'heure_debut' => 'sometimes|required|date_format:H:i',
             'heure_fin' => 'sometimes|required|date_format:H:i|after:heure_debut',
             'description' => 'sometimes|nullable|string',
-            'statut' => 'sometimes|string|max:20',
+            'statut' => ['sometimes' , 'in:prevue,effectuee,annulee'],
         ]);
 
         $seance->update($validated);

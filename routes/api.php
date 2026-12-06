@@ -12,7 +12,8 @@ use App\Http\Controllers\InscriptionController;
 
 
 
-Route::apiResource('eleves', EleveController::class);
+Route::apiResource('eleves', EleveController::class)
+        ->parameters(['eleves' => 'eleve']);
 Route::apiResource('professeurs', ProfesseurController::class);
 Route::apiResource('formations', FormationController::class);
 Route::apiResource('groupes', GroupeController::class);

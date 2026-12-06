@@ -29,7 +29,7 @@ class GroupeController extends Controller
             'capacite' => 'required|integer|min:1',
             'date_debut' => 'nullable|date',
             'date_fin' => 'nullable|date',
-            'statut' => 'sometimes|string|max:20',
+            'statut' => ['sometimes' , 'in:actif,inactif'],
         ]);
 
         $groupe = Groupe::create($validated);
@@ -59,7 +59,7 @@ class GroupeController extends Controller
             'capacite' => 'sometimes|required|integer|min:1',
             'date_debut' => 'sometimes|nullable|date',
             'date_fin' => 'sometimes|nullable|date',
-            'statut' => 'sometimes|string|max:20',
+            'statut' => ['sometimes' , 'in:actif,inactif'],
         ]);
 
         $groupe->update($validated);

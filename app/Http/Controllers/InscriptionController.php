@@ -26,7 +26,7 @@ class InscriptionController extends Controller
             'eleve_id' => 'required|exists:eleves,id',
             'groupe_id' => 'required|exists:groupes,id',
             'date_inscription' => 'required|date',
-            'statut' => 'sometimes|string|max:20',
+            'statut' => ['sometimes' , 'in:active,suspendue,terminee'],
         ]);
 
         $inscription = Inscription::create($validated);
@@ -53,7 +53,7 @@ class InscriptionController extends Controller
             'eleve_id' => 'sometimes|required|exists:eleves,id',
             'groupe_id' => 'sometimes|required|exists:groupes,id',
             'date_inscription' => 'sometimes|required|date',
-            'statut' => 'sometimes|string|max:20',
+            'statut' => ['sometimes' , 'in:active,suspendue,terminee'],
         ]);
 
         $inscription->update($validated);

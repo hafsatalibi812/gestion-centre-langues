@@ -29,7 +29,7 @@ class EleveController extends Controller
             'niveau' => 'nullable|string|max:100',
             'telephone' => 'nullable|string|max:20',
             'telephone_parent' => 'nullable|string|max:20',
-            'status' => 'sometimes|string|max:20',
+            'status' => ['sometimes' , 'in:actif,inactif'],
         ]);
         $eleve = Eleve::create($validated);
 
@@ -56,7 +56,7 @@ class EleveController extends Controller
             'niveau' => 'sometimes|nullable|string|max:100',
             'telephone' => 'sometimes|nullable|string|max:20',
             'telephone_parent' => 'sometimes|nullable|string|max:20',
-            'status' => 'sometimes|string|max:20',
+            'status' => ['sometimes' , 'in:actif,inactif'],
         ]);
 
         $eleve->update($validated);
