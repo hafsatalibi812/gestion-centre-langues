@@ -22,3 +22,9 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+/backend/vendor/
+/backend/.env
+/backend/node_modules/
+/backend/database/database.sqlite
+/backend/bootstrap/cache/*.php
+/backend/storage/framework/views/*
